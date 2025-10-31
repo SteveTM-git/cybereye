@@ -68,15 +68,10 @@ CyberEye provides:
 ---
 
 ## 🎬 Demo
-
-### Dashboard Overview
-![Dashboard](screenshots/dashboard.png)
-
-### Live Threat Detection
-![Threats](screenshots/threats.png)
-
-### Network Visualization
-![Network Graph](screenshots/network.png)
+<img width="2361" height="1609" alt="image" src="https://github.com/user-attachments/assets/48404e2d-a68e-48eb-9355-93c2a0f7a81f" />
+<img width="1053" height="677" alt="image" src="https://github.com/user-attachments/assets/57bc1478-d45f-424e-b7b2-881b7532624b" />
+<img width="443" height="613" alt="image" src="https://github.com/user-attachments/assets/d5b201cf-78fe-46a2-afd9-504ec5a74365" />
+<img width="606" height="716" alt="image" src="https://github.com/user-attachments/assets/57710503-c27c-4dc9-b307-caed9cc25d84" />
 
 ---
 
@@ -336,20 +331,13 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 ---
 
-## 📝 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-
 ## 👤 Author
 
 **Steve Thomas Mulamoottil**
 
 - GitHub: [@SteveTM-git](https://github.com/SteveTM-git)
-- LinkedIn: [Connect with me](https://linkedin.com/in/your-profile)
-- Portfolio: [Your Portfolio Website]
-- Email: your.email@example.com
+- LinkedIn: [Connect with me]([https://linkedin.com/in/your-profile](https://www.linkedin.com/in/steve-thomas-mulamoottil/))
+- Email: st816043@gmail.com
 
 ---
 
