@@ -1,0 +1,464 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #0a0e27;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+.App {
+  min-height: 100vh;
+}
+
+header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 25px 40px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+header h1 {
+  font-size: 42px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+header p {
+  opacity: 0.95;
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  margin-top: 15px;
+}
+
+.status {
+  display: inline-block;
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.status.connected {
+  background: #00ff41;
+  color: #000;
+  animation: pulse 2s infinite;
+}
+
+.status.disconnected {
+  background: #ff0000;
+  color: #fff;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.report-btn {
+  background: linear-gradient(135deg, #00ff41 0%, #00bfff 100%);
+  color: #000;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 25px;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 255, 65, 0.3);
+}
+
+.report-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 255, 65, 0.5);
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 1fr 450px;
+  gap: 20px;
+  padding: 20px;
+  max-width: 1800px;
+  margin: 0 auto;
+}
+
+.left-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.right-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-height: calc(100vh - 200px);
+  overflow-y: auto;
+}
+
+/* Network Graph */
+.network-graph {
+  background: #151a2e;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  min-height: 500px;
+}
+
+.network-graph h3 {
+  margin-bottom: 15px;
+  color: #00bfff;
+  font-size: 18px;
+}
+
+.network-graph svg {
+  border-radius: 8px;
+  width: 100%;
+  height: auto;
+}
+
+/* Threat Dashboard */
+.threat-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.threat-meter {
+  background: #151a2e;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.threat-meter h2 {
+  font-size: 20px;
+  margin-bottom: 15px;
+  color: #fff;
+}
+
+.meter {
+  width: 100%;
+  height: 35px;
+  background: #0a0e27;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 20px 0;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.meter-fill {
+  height: 100%;
+  transition: width 0.5s ease, background-color 0.5s ease;
+  box-shadow: 0 0 10px currentColor;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.stat-card {
+  background: #1e2844;
+  padding: 18px;
+  border-radius: 10px;
+  text-align: center;
+  transition: transform 0.2s;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.stat-card.danger {
+  background: #3d1e1e;
+  border-left: 3px solid #ff0000;
+}
+
+.stat-card h3 {
+  font-size: 13px;
+  margin-bottom: 12px;
+  opacity: 0.85;
+  font-weight: 500;
+}
+
+.stat-card p {
+  font-size: 32px;
+  font-weight: bold;
+  color: #00ff41;
+}
+
+/* Threat Log */
+.threat-log {
+  background: #151a2e;
+  padding: 18px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.threat-log h3 {
+  margin-bottom: 12px;
+  color: #ff6b6b;
+  font-size: 16px;
+}
+
+.log-container {
+  max-height: 250px;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+.log-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.log-container::-webkit-scrollbar-track {
+  background: #0a0e27;
+  border-radius: 10px;
+}
+
+.log-container::-webkit-scrollbar-thumb {
+  background: #667eea;
+  border-radius: 10px;
+}
+
+.threat-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
+  padding: 12px;
+  background: #0a0e27;
+  margin-bottom: 8px;
+  border-radius: 6px;
+  border-left: 3px solid #ff0000;
+  transition: background 0.2s;
+}
+
+.threat-item:hover {
+  background: #1e2844;
+}
+
+.threat-type {
+  color: #ff0000;
+  font-weight: bold;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.threat-source {
+  font-size: 12px;
+  color: #888;
+  font-family: monospace;
+}
+
+.threat-confidence {
+  color: #00ff41;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+/* Traffic Chart */
+.traffic-chart {
+  background: #151a2e;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.traffic-chart h3 {
+  margin-bottom: 15px;
+  color: #00bfff;
+  font-size: 18px;
+}
+
+/* Packet Heatmap */
+.packet-heatmap {
+  background: #151a2e;
+  padding: 18px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.packet-heatmap h3 {
+  margin-bottom: 15px;
+  color: #ffa500;
+  font-size: 16px;
+}
+
+.heatmap-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.heatmap-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.port-label {
+  width: 70px;
+  font-size: 11px;
+  color: #888;
+  font-family: monospace;
+}
+
+.heatmap-bar {
+  flex: 1;
+  height: 22px;
+  background: #0a0e27;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.heatmap-fill {
+  height: 100%;
+  transition: width 0.3s ease;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.heatmap-count {
+  width: 70px;
+  text-align: right;
+  font-size: 11px;
+  color: #00ff41;
+  font-weight: bold;
+}
+
+/* Blocked IPs List */
+.blocked-ips-list {
+  background: #151a2e;
+  padding: 18px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.blocked-ips-list h3 {
+  margin-bottom: 12px;
+  color: #ff0000;
+  font-size: 16px;
+}
+
+.blocked-list {
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.no-blocks {
+  text-align: center;
+  color: #666;
+  padding: 25px;
+  font-style: italic;
+}
+
+.blocked-item {
+  background: #0a0e27;
+  padding: 12px;
+  margin-bottom: 8px;
+  border-radius: 6px;
+  border-left: 3px solid #ff0000;
+  transition: background 0.2s;
+}
+
+.blocked-item:hover {
+  background: #1e2844;
+}
+
+.blocked-ip {
+  color: #ff0000;
+  font-weight: bold;
+  font-size: 13px;
+  font-family: monospace;
+}
+
+.blocked-reason {
+  color: #888;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.blocked-count {
+  color: #ffa500;
+  font-size: 11px;
+  margin-top: 3px;
+  font-weight: 500;
+}
+
+.blocked-time {
+  color: #555;
+  font-size: 10px;
+  margin-top: 3px;
+}
+
+/* Geo Map */
+.geo-map {
+  background: #151a2e;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.geo-map h3 {
+  margin-bottom: 15px;
+  color: #00ff41;
+  font-size: 18px;
+}
+
+.geo-map canvas {
+  width: 100%;
+  border-radius: 8px;
+  background: #0a0e27;
+  border: 1px solid #1e3a5f;
+}
+
+/* Responsive Design */
+@media (max-width: 1400px) {
+  .dashboard {
+    grid-template-columns: 1fr 400px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+  
+  .right-panel {
+    max-height: none;
+  }
+}
+
+@media (max-width: 768px) {
+  header {
+    padding: 20px;
+  }
+  
+  header h1 {
+    font-size: 32px;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .dashboard {
+    padding: 10px;
+  }
+}
